@@ -485,3 +485,42 @@ Cross-project work из SB session — Yegor visit'нул что live = V1 не�
 ### 2026-07-10 — orphan session noted (PID no longer alive)
 
 - Timeline file `2026-07-10-1444-27893-yegorkorobeynikov.md` had 0 user prompts, 8 tool calls, 0 errors. Raw file kept in place — will fold into this CHANGELOG via the standard 7-day retention rollup, which preserves INTENT markers.
+
+### 2026-07-10 — orphan session noted (PID no longer alive)
+
+- Timeline file `2026-07-10-2237-37404-yegorkorobeynikov.md` had 3 user prompts, 45 tool calls, 0 errors. Raw file kept in place — will fold into this CHANGELOG via the standard 7-day retention rollup, which preserves INTENT markers.
+
+### 2026-07-10 — orphan session noted (PID no longer alive)
+
+- Timeline file `2026-07-10-2228-31333-yegorkorobeynikov.md` had 4 user prompts, 168 tool calls, 0 errors. Raw file kept in place — will fold into this CHANGELOG via the standard 7-day retention rollup, which preserves INTENT markers.
+
+### 2026-07-10 — session timeline rolled up (7-day retention)
+
+- Session file `2026-07-10-1444-27893-yegorkorobeynikov.md` summarised: 0
+0 user prompts, 8 tool calls, 0
+0 errors, 0
+0 intent markers. Raw file deleted per retention policy.
+
+### 2026-07-10 — session timeline rolled up (7-day retention)
+
+- Session file `2026-07-10-2237-37404-yegorkorobeynikov.md` summarised: 3 user prompts, 45 tool calls, 0
+0 errors, 0
+0 intent markers. Raw file deleted per retention policy.
+
+### 2026-07-10 — session timeline rolled up (7-day retention)
+
+- Session file `2026-07-10-2228-31333-yegorkorobeynikov.md` summarised: 4 user prompts, 168 tool calls, 0
+0 errors, 0
+0 intent markers. Raw file deleted per retention policy.
+
+### 2026-11-04 — orphan session noted (PID no longer alive)
+
+- Timeline file `2026-11-04-0254-84233-yegorkorobeynikov.md` had 0 user prompts, 1 tool calls, 0 errors. Raw file kept in place — will fold into this CHANGELOG via the standard 7-day retention rollup, which preserves INTENT markers.
+
+### 2026-11-04 — orphan session noted (PID no longer alive)
+
+- Timeline file `2026-11-04-0254-84190-yegorkorobeynikov.md` had 0 user prompts, 1 tool calls, 0 errors. Raw file kept in place — will fold into this CHANGELOG via the standard 7-day retention rollup, which preserves INTENT markers.
+
+### 2026-11-04 — orphan session noted (PID no longer alive)
+
+- Timeline file `2026-11-04-0255-84263-yegorkorobeynikov.md` had 0 user prompts, 1 tool calls, 0 errors. Raw file kept in place — will fold into this CHANGELOG via the standard 7-day retention rollup, which preserves INTENT markers.

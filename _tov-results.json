@@ -1,0 +1,20 @@
+{
+  "learn-6dcd355e21": {
+    "verdict": "Вербатим сохранён в корпус. 3 паттерна-кандидата в очереди дайджеста на одобрение.",
+    "score": null,
+    "suggestions": [],
+    "patterns": [
+      "Убирать позиционные вводные («внизу») — не несут смысла",
+      "Срезать тотализаторы («всем») и избыточные родовые слова («типам кампаний» → «кампаниям»)",
+      "Точное слово вместо драматичного: «Ключевой» вместо «Острый»"
+    ],
+    "corpus": "vault/tov-corpus/2026-06-09-jetbrains-6dcd355e.md"
+  },
+  "learn-f6b7ec5086": {
+    "verdict": "Applied on the page. Trailing period removed from the hero heading — matches the canon rule: headings carry no terminal period.",
+    "score": null,
+    "suggestions": [],
+    "patterns": [],
+    "corpus": null
+  }
+}
