@@ -75,21 +75,14 @@ Default conversation language: **Russian**. User-facing responses по-русс�
 
 ## Analytics
 
-This site uses Rybbit analytics. The tracking script must be present in the `<head>` of every page.
+This site uses PostHog analytics (organization "Backspace Oddity", EU Cloud, project 399422), in **cookieless mode**: no cookies, no local or session storage, so no consent banner is needed. It replaced Rybbit on 2026-12-14 — the Rybbit site had no plan and had stored nothing since 2026-09-29.
 
-**Tracking snippet:**
-```html
-<script
-    src="https://app.rybbit.io/api/script.js"
-    data-site-id="41dafd61e53c"
-    defer
-></script>
-```
+**Where it lives:** `instrumentation-client.ts` at the repo root — Next.js runs it on the client before hydration on every page of this app, so new pages need nothing. It calls `posthog.init` with `cookieless_mode: "always"` and `person_profiles: "never"`, and only on `backspaceoddity.com` and its subdomains: Vercel previews and localhost send nothing. Cookieless tracking must stay enabled in the PostHog project settings (Settings → Web analytics), or PostHog drops these events.
 
-**Where it lives:** `app/layout.tsx` — injected via Next.js `<Script>` from `next/script` with `strategy="afterInteractive"` (semantic equivalent of `defer`, with proper App Router integration so the script isn't re-executed on client-side navigation). Because this is the **root layout** of the App Router, every page in `app/**/page.tsx` inherits it automatically.
+**Goals (custom events):**
+- `book_call_clicked` — any click on a `cal.com` link or a cal.com pop-up button (`data-cal-link`), captured by one listener in `instrumentation-client.ts`; properties `cta_text`, `cal_target`.
+- `lead_form_submitted` — the diagnostic form on `/brand-transformation/` after `/api/lead/` answers OK (`app/brand-transformation/LeadForm.tsx`); no form fields are sent.
 
-**When creating new pages:** nothing to do. Any new `page.tsx` placed anywhere under `app/` (including nested routes and route groups) is automatically wrapped by `app/layout.tsx` and will load the script. **Exception:** if you ever introduce a competing root layout inside a route group that defines its own `<html>` tag (e.g. `app/(marketing)/layout.tsx` with `<html>`), you must copy the `<Script>` block there too, or the tracker will be missing for routes in that group.
+**Not covered here:** `/ai-skills/` is served by another Vercel project (`ai-skills-landing`) through the rewrite in `next.config.ts`, so it needs its own PostHog snippet with the same token.
 
-**Subdomains:** each subdomain (e.g. `blog.backspaceoddity.com`, `app.backspaceoddity.com`) is a separate origin from Rybbit's perspective. Two options: (a) register each subdomain as its own site in Rybbit and use a distinct `data-site-id` per app, or (b) register a single Rybbit site configured to accept all `*.backspaceoddity.com` origins and reuse the same `data-site-id`. Choose (a) when you want isolated dashboards per property; choose (b) for one unified funnel across the whole brand.
-
-Do not remove this script or this section without explicit user confirmation.
+Do not remove PostHog or this section without explicit user confirmation.

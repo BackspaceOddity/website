@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import posthog from "posthog-js";
 
 type Status = "idle" | "sending" | "done" | "error";
 
@@ -42,6 +43,8 @@ export function LeadForm() {
         body: JSON.stringify(form),
       });
       if (!res.ok) throw new Error("bad response");
+      // Goal "diagnostic form sent" — no form fields are sent to analytics.
+      if (posthog.__loaded) posthog.capture("lead_form_submitted", { form: "brand_transformation_diagnostic" });
       setStatus("done");
     } catch {
       setStatus("error");
